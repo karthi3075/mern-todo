@@ -36,7 +36,7 @@ router.put("/todos/:id",async (req,res)=>{
     try{
         const {title,description}=req.body
         const id=req.params.id
-        const updateItem=todo.findByIdAndUpdate(id,{title,description},{new:true})
+        const updateItem=await todo.findByIdAndUpdate(id,{title,description},{new:true})
         if(!updateItem){
             return res.status(404).json({message:"item not found"})
         }
