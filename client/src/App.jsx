@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import axios from "axios"
+import { SquarePen, Trash2, Save, X, LoaderCircle } from "lucide-react";
 
 export default function App() {
 	const [title, setTitle] = useState("")
@@ -144,12 +145,12 @@ export default function App() {
 							}
 							{editId!=item._id?
 							<div className="">
-								<button className="bg-yellow-500 px-2 py-1 text-white rounded-md cursor-pointer mr-3" onClick={() => handleEdit(item._id,item)}>Edit</button>
-								<button className="bg-red-500 px-2 py-1 text-white rounded-md cursor-pointer" onClick={() => handleDelete(item._id)}>{deleteLoading ?"Deleting...":"Delete"}</button>
+								<button className="bg-yellow-500 px-2 py-1 text-white rounded-md cursor-pointer mr-3" onClick={() => handleEdit(item._id,item)}><SquarePen size={16}/></button>
+								<button className="bg-red-500 px-2 py-1 text-white rounded-md cursor-pointer" onClick={() => handleDelete(item._id)}>{deleteLoading ?<LoaderCircle size={18} className="animate-spin" />: <Trash2 size={16} />}</button>
 							</div>:
 							<div className="">
-								<button className="bg-yellow-500 px-2 py-1 text-white rounded-md cursor-pointer mr-3" onClick={() => handleUpdate(item)}>{updateLoading ?"Updating...":"Update"}</button>
-								<button className="bg-red-500 px-2 py-1 text-white rounded-md cursor-pointer" onClick={() => setEditId(-1)}>Cancel</button>
+								<button className="bg-yellow-500 px-2 py-1 text-white rounded-md cursor-pointer mr-3" onClick={() => handleUpdate(item)}>{updateLoading ?<LoaderCircle size={18} className="animate-spin" />:<Save size={16}/>}</button>
+								<button className="bg-red-500 px-2 py-1 text-white rounded-md cursor-pointer" onClick={() => setEditId(-1)}><X size={16}/></button>
 							</div>
 							}
 						</li>
